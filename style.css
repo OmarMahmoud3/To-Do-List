@@ -1,0 +1,356 @@
+:root {
+  color-scheme: light;
+  font-family: Arial, sans-serif;
+  --bg: white;
+  --card: white;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --item: #f9fafb;
+  --border: #e5e7eb;
+  --button: #4f46e5;
+  --button-hover: #4338ca;
+}
+
+body.dark {
+  color-scheme: dark;
+  --bg: #111827;
+  --card: #1f2937;
+  --text: #f9fafb;
+  --muted: #9ca3af;
+  --item: #111827;
+  --border: #374151;
+  --button: #818cf8;
+  --button-hover: #6366f1;
+}
+
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  color: var(--text);
+  padding: 12px;
+  transition: background 0.2s ease, color 0.2s ease;
+  overflow-x: hidden;
+}
+
+.login-container {
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100dvh;
+}
+
+.login-box {
+  width: 100%;
+  max-width: 400px;
+  background: var(--card);
+  border-radius: 16px;
+  padding: 40px 30px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  text-align: center;
+}
+
+.login-box h2 {
+  margin: 0 0 30px;
+  font-size: 28px;
+}
+
+#login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#login-form input {
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 16px;
+  background: var(--card);
+  color: var(--text);
+  width: 100%;
+}
+
+#login-form button {
+  padding: 12px;
+  background: var(--button);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+#login-form button:hover {
+  background: var(--button-hover);
+}
+
+.error-message {
+  color: #ef4444;
+  font-size: 14px;
+  margin: 0;
+  margin-top: 10px;
+}
+
+.app {
+  width: 100%;
+  max-width: 620px;
+  background: var(--card);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.topbar-actions {
+  display: flex;
+  gap: 8px;
+}
+
+h1 {
+  margin: 0;
+  text-align: left;
+}
+
+form {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 48px 80px auto;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+input,
+select {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 16px;
+  min-width: 0;
+  width: 100%;
+  background: var(--card);
+  color: var(--text);
+}
+
+input[type='text'] {
+  min-width: 0;
+}
+
+input[type='number'] {
+  width: 100%;
+}
+
+.color-picker-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.color-label {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+input[type='color'] {
+  width: 48px;
+  height: 44px;
+  padding: 3px;
+}
+
+button {
+  border: none;
+  border-radius: 8px;
+  padding: 10px 14px;
+  background: var(--button);
+  color: white;
+  cursor: pointer;
+  font-size: 16px;
+  min-height: 44px;
+}
+
+button:hover {
+  background: var(--button-hover);
+}
+
+.search-box {
+  margin-bottom: 12px;
+}
+
+.search-box input {
+  width: 100%;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--item);
+  border-left: 6px solid transparent;
+}
+
+.task-content {
+  flex: 1;
+}
+
+.task-title {
+  font-weight: 600;
+}
+
+.task-meta {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+  flex-wrap: wrap;
+}
+
+.category-badge,
+.timer-badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  background: var(--border);
+  color: var(--muted);
+}
+
+li.completed .task-title {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.actions button {
+  padding: 6px 10px;
+  font-size: 14px;
+  background: var(--border);
+  color: var(--text);
+}
+
+.edit-input {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--text);
+}
+
+.actions button:hover {
+  background: #d1d5db;
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 8px;
+    align-items: stretch;
+  }
+
+  .login-box {
+    padding: 30px 20px;
+  }
+
+  .login-box h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+  }
+
+  #login-form input,
+  #login-form button {
+    font-size: 16px;
+  }
+
+  .app {
+    padding: 14px;
+    border-radius: 12px;
+    width: 100%;
+  }
+
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 10px;
+  }
+
+  .topbar-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .topbar-actions button {
+    width: 100%;
+    padding: 10px;
+  }
+
+  form {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  input[type='color'] {
+    width: 60%;
+    height: 48px;
+  }
+
+  button {
+    width: 100%;
+    padding: 12px;
+  }
+
+  li {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 12px;
+    gap: 8px;
+  }
+
+  .task-meta {
+    gap: 6px;
+  }
+
+  .actions {
+    width: 100%;
+    gap: 8px;
+  }
+
+  .actions button {
+    flex: 1;
+    padding: 10px;
+  }
+
+
+}
+
